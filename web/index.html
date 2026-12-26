@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>NetShooter — Home Network Troubleshooting &amp; Multi-Day Monitor</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">NS</div>
+      <div>
+        <h1>NetShooter</h1>
+        <p class="subtitle">Orange Livebox 5 + 4-Node Nest Wifi Pro Observatory</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="live-pill" class="pill pill-live" aria-live="polite">Connecting…</span>
+      <button type="button" class="btn btn-danger" id="btn-open-incident">Mark Issue (Meet Glitch)</button>
+      <button type="button" class="btn btn-primary" id="btn-open-change">Log Config Change</button>
+      <button type="button" class="btn btn-ghost" id="btn-open-settings">Livebox Setup</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Live network health summary">
+      <article class="card kpi-card">
+        <span class="kpi-label">Health Score</span>
+        <div class="kpi-value" id="kpi-score">--</div>
+        <span class="kpi-meta" id="kpi-score-meta">Auditing…</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Wired Livebox Hop</span>
+        <div class="kpi-value" id="kpi-livebox">-- ms</div>
+        <span class="kpi-meta" id="kpi-livebox-meta">192.168.1.1 (en8)</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Google Meet STUN UDP</span>
+        <div class="kpi-value" id="kpi-stun">-- ms</div>
+        <span class="kpi-meta" id="kpi-stun-meta">stun.l.google.com:19302</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">IPv4 vs IPv6 Internet</span>
+        <div class="kpi-value" id="kpi-internet">-- ms</div>
+        <span class="kpi-meta" id="kpi-internet-meta">8.8.8.8 / IPv6</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Mac Interface Mode</span>
+        <div class="kpi-value" id="kpi-mac">--</div>
+        <span class="kpi-meta" id="kpi-mac-meta">Checking dual-homing…</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Nest Wifi Pro Mesh</span>
+        <div class="kpi-value" id="kpi-nest">--</div>
+        <span class="kpi-meta" id="kpi-nest-meta">Entryway Wifi</span>
+      </article>
+    </section>
+
+    <section class="tabs-shell">
+      <div class="tablist" role="tablist" aria-label="NetShooter views">
+        <button type="button" role="tab" id="tab-timeline" aria-selected="true" data-panel="panel-timeline">Multi-Day Timeline</button>
+        <button type="button" role="tab" id="tab-audit" aria-selected="false" data-panel="panel-audit">Hardware &amp; Software Audit</button>
+        <button type="button" role="tab" id="tab-rf" aria-selected="false" data-panel="panel-rf">RF Channels &amp; Coverage</button>
+        <button type="button" role="tab" id="tab-devices" aria-selected="false" data-panel="panel-devices">Devices &amp; Unnamed Explorer</button>
+        <button type="button" role="tab" id="tab-walktest" aria-selected="false" data-panel="panel-walktest">Room Walk-Test</button>
+        <button type="button" role="tab" id="tab-incidents" aria-selected="false" data-panel="panel-incidents">Incidents &amp; Changes</button>
+      </div>
+
+      <!-- PANEL 1: MULTI-DAY TIMELINE -->
+      <div id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" tabindex="0">
+        <div class="panel-inner">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label for="timeline-range">History:</label>
+              <select id="timeline-range">
+                <option value="6">Last 6 hours</option>
+                <option value="24" selected>Last 24 hours</option>
+                <option value="72">Last 3 days</option>
+                <option value="168">Last 7 days</option>
+              </select>
+              <label for="timeline-view">Visible span:</label>
+              <select id="timeline-view" aria-label="Visible time span on screen">
+                <option value="0.5">30 min</option>
+                <option value="1">1 hour</option>
+                <option value="2" selected>2 hours</option>
+                <option value="6">6 hours</option>
+                <option value="0">Fit all</option>
+              </select>
+              <button type="button" class="btn btn-secondary" id="btn-refresh-timeline">Refresh</button>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-secondary" id="btn-run-bb-eth">Test Bufferbloat (Ethernet)</button>
+              <button type="button" class="btn btn-secondary" id="btn-run-bb-wifi">Test Bufferbloat (Wi-Fi)</button>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h2>Latency &amp; Jitter Across Every Network Layer (ms)</h2>
+                <span class="hint" id="timeline-window-label">Scroll with mouse/trackpad or drag horizontally across the chart</span>
+              </div>
+              <div class="legend" id="chart-legend"></div>
+            </div>
+            <div class="chart-stage" id="latency-stage">
+              <canvas id="latency-chart" aria-label="Multi-day latency chart"></canvas>
+              <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+            </div>
+            <p class="hint">Vertical markers: <strong style="color:#ef4444">Red</strong> = Real Issues / Severe Anomalies (loss, Entryway &gt;25ms, Livebox &gt;80ms, STUN &gt;100ms) · <strong style="color:#a855f7">Purple dashed</strong> = Pixel Wi-Fi Roaming · <strong style="color:#3b82f6">Blue dashed</strong> = Config Changes.</p>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <h2>Live 2-Minute Probe Breakdown</h2>
+              <div tabindex="0" role="region" aria-labelledby="probe-table-caption" class="table-wrapper">
+                <table id="probe-table" class="stacked-table" style="--c1:'Probe';--c2:'Target';--c3:'Avg RTT';--c4:'Max RTT';--c5:'Jitter';--c6:'Loss';">
+                  <caption id="probe-table-caption" class="sr-only">Live probe latency and packet loss by hop</caption>
+                  <thead>
+                    <tr>
+                      <th>Probe Layer</th>
+                      <th>Target</th>
+                      <th>Avg RTT</th>
+                      <th>Max RTT</th>
+                      <th>Jitter</th>
+                      <th>Loss</th>
+                    </tr>
+                  </thead>
+                  <tbody id="probe-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Bufferbloat / Responsiveness Runs</h2>
+              <p class="hint" id="bb-status">On-demand macOS networkQuality runs (never auto-run during calls).</p>
+              <div tabindex="0" role="region" aria-labelledby="bb-table-caption" class="table-wrapper">
+                <table class="stacked-table" style="--c1:'Time';--c2:'Interface';--c3:'Down / Up';--c4:'Idle';--c5:'Loaded (RPM)';">
+                  <caption id="bb-table-caption" class="sr-only">Bufferbloat test history</caption>
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Interface</th>
+                      <th>Down / Up</th>
+                      <th>Idle</th>
+                      <th>Loaded (RPM)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bb-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: AUDIT -->
+      <div id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" hidden="until-found">
+        <div class="panel-inner">
+          <div class="toolbar">
+            <h2>Automated Hardware, Software &amp; RF Health Audit</h2>
+            <button type="button" class="btn btn-secondary" id="btn-refresh-audit">Re-run Audit</button>
+          </div>
+          <div id="audit-findings" class="findings-list"></div>
+
+          <div class="two-col">
+            <div class="card">
+              <h2>Orange Livebox 5 Status &amp; Checklist</h2>
+              <div id="livebox-details" class="kv-grid"></div>
+              <ul class="checklist">
+                <li>Assign Static DHCP lease to Nest Wifi Pro (<code>192.168.1.11</code>) and enable <strong>DMZ</strong> to it.</li>
+                <li>Move <code>L91048814</code>, <code>Google Pixel Watch</code>, and <code>Fairphone 6</code> onto Nest Wifi Pro.</li>
+                <li>Disable Livebox <strong>2.4 GHz Wi-Fi</strong> (eliminates Ch 1 overlap); keep Décodeur TV on Livebox <strong>5 GHz fixed Ch 100 or 112</strong> (or switch to Orange TV app on Google TV Streamer to disable Livebox Wi-Fi completely).</li>
+                <li>Do <strong>not</strong> plug the Orange Décodeur TV behind Nest Wifi Pro (IGMPv3/VLAN 840 IPTV multicast requires direct Livebox connection).</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2>Nest Wifi Pro &amp; Mac Checklist</h2>
+              <div id="nest-details" class="kv-grid"></div>
+              <ul class="checklist">
+                <li>Turn <strong>OFF</strong> Wi-Fi on <code>alexismp-mac</code> while docked on wired Ethernet to eliminate dual-homing WebRTC ICE switches during Google Meet.</li>
+                <li>Keep <strong>IPv6 OFF</strong> on Nest Wifi Pro (recommended behind Livebox 5 DMZ).</li>
+                <li>Switch Nest Wifi Pro DNS from <em>Automatic (192.168.1.1)</em> to <code>1.1.1.1</code> / <code>8.8.8.8</code> if Livebox DNS latency spikes.</li>
+                <li>A/B test <strong>Preferred activities (Video conferencing)</strong> ON vs OFF and log the change to compare STUN jitter.</li>
+                <li>Set Private Wi-Fi Address from <em>Rotating</em> to <em>Fixed</em> on home Apple/Android devices to stop new <code>Unnamed device</code> clutter.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: RF CHANNELS & COVERAGE -->
+      <div id="panel-rf" role="tabpanel" aria-labelledby="tab-rf" hidden="until-found">
+        <div class="panel-inner">
+          <div class="toolbar">
+            <div>
+              <h2>Wi-Fi Channel Overlap &amp; Room Coverage Map</h2>
+              <p class="hint" id="lan-url-hint">Android Companion App Server URL: loading…</p>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-secondary" id="btn-mac-rf-scan">Scan Mac Wi-Fi Spectrum</button>
+              <button type="button" class="btn btn-secondary" id="btn-refresh-rf">Refresh Surveys</button>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-header">
+              <h2>2.4 GHz / 5 GHz / 6 GHz Channel Spectrum</h2>
+              <span id="overlap-badge" class="badge badge-info">Checking overlaps…</span>
+            </div>
+            <canvas id="rf-chart" height="240" aria-label="Wi-Fi channel overlap chart"></canvas>
+            <div id="overlap-list" class="overlap-list"></div>
+          </div>
+
+          <div class="card">
+            <h2>Room-by-Room Coverage Survey (Android RF App + Browser Walk-Tests)</h2>
+            <div tabindex="0" role="region" aria-labelledby="rf-table-caption" class="table-wrapper">
+              <table class="stacked-table" style="--c1:'Room';--c2:'Source';--c3:'Node / BSSID';--c4:'Band / Ch';--c5:'RSSI / Link';--c6:'LAN Speed';--c7:'LAN Jitter';">
+                <caption id="rf-table-caption" class="sr-only">Room by room Wi-Fi coverage survey results</caption>
+                <thead>
+                  <tr>
+                    <th>Room</th>
+                    <th>Source</th>
+                    <th>Node / BSSID</th>
+                    <th>Band / Channel</th>
+                    <th>RSSI / Link</th>
+                    <th>LAN Down / Up</th>
+                    <th>LAN RTT / Jitter</th>
+                  </tr>
+                </thead>
+                <tbody id="rf-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 4: DEVICES & UNNAMED EXPLORER -->
+      <div id="panel-devices" role="tabpanel" aria-labelledby="tab-devices" hidden="until-found">
+        <div class="panel-inner">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input type="search" id="device-search" placeholder="Filter by MAC, IP, vendor, or label…" aria-label="Filter devices">
+              <select id="device-filter" aria-label="Filter device category">
+                <option value="all">All devices</option>
+                <option value="unnamed">Unnamed / No hostname</option>
+                <option value="randomized">Randomized / Private MAC</option>
+                <option value="iot">Espressif / IoT</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-scan-devices">Scan Subnets Now</button>
+          </div>
+          <p class="hint" id="device-summary">Scanning dual subnets (192.168.1.0/24 &amp; 192.168.86.0/24)…</p>
+
+          <div class="card">
+            <div tabindex="0" role="region" aria-labelledby="dev-table-caption" class="table-wrapper">
+              <table class="stacked-table" style="--c1:'MAC';--c2:'IP / Subnet';--c3:'Hostname / Label';--c4:'Vendor / OUI';--c5:'Type';--c6:'Services';--c7:'Action';">
+                <caption id="dev-table-caption" class="sr-only">Discovered LAN devices across Livebox and Nest subnets</caption>
+                <thead>
+                  <tr>
+                    <th>MAC Address</th>
+                    <th>IP / Subnet</th>
+                    <th>Hostname / Your Label</th>
+                    <th>Vendor Fingerprint</th>
+                    <th>MAC Type</th>
+                    <th>mDNS / Hints</th>
+                    <th>Label</th>
+                  </tr>
+                </thead>
+                <tbody id="devices-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 5: BROWSER WALK-TEST -->
+      <div id="panel-walktest" role="tabpanel" aria-labelledby="tab-walktest" hidden="until-found">
+        <div class="panel-inner">
+          <div class="card walktest-card">
+            <h2>Room-by-Room Local LAN Walk-Test</h2>
+            <p class="hint">
+              Open this page on any phone/laptop (or use the native Android NetShooter app for full RSSI + BSSID + Channel data).
+              Tests run strictly over your local LAN directly against <code>alexismp-mac</code> — isolating pure Wi-Fi + Nest 6 GHz mesh backhaul from Orange Fiber!
+            </p>
+            <div class="form-row">
+              <label>
+                Room Name
+                <input type="text" id="wt-room" list="room-suggestions" value="Family Room" placeholder="e.g. Attic, Office, Kitchen">
+                <datalist id="room-suggestions">
+                  <option value="Entryway">
+                  <option value="Office (Desk)">
+                  <option value="Family Room">
+                  <option value="Kitchen">
+                  <option value="Cuisine d'été">
+                  <option value="Attic">
+                  <option value="Master Bedroom">
+                  <option value="Bathroom">
+                </datalist>
+              </label>
+              <label>
+                Device Name
+                <input type="text" id="wt-device" placeholder="e.g. Pixel 9 Pro Fold, MacBook Air">
+              </label>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-primary" id="btn-start-walktest">Run Room Walk-Test (~8s)</button>
+              <span id="wt-status" class="hint" aria-live="polite">Ready.</span>
+            </div>
+            <div class="kpi-grid compact-grid" id="wt-results">
+              <article class="card kpi-card"><span class="kpi-label">LAN Download</span><div class="kpi-value" id="wt-down">--</div></article>
+              <article class="card kpi-card"><span class="kpi-label">LAN Upload</span><div class="kpi-value" id="wt-up">--</div></article>
+              <article class="card kpi-card"><span class="kpi-label">WebSocket RTT</span><div class="kpi-value" id="wt-rtt">--</div></article>
+              <article class="card kpi-card"><span class="kpi-label">Wi-Fi Jitter</span><div class="kpi-value" id="wt-jitter">--</div></article>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Saved Room Walk-Tests (Android Pixel + Browser)</h2>
+            <div tabindex="0" role="region" aria-labelledby="wt-history-caption" class="table-wrapper">
+              <table class="stacked-table" style="--c1:'Room';--c2:'Device';--c3:'Nest Node';--c4:'Band / Ch';--c5:'RSSI / Link';--c6:'LAN Speed';--c7:'RTT / Jitter';">
+                <caption id="wt-history-caption" class="sr-only">Saved Android and browser room walk-tests</caption>
+                <thead>
+                  <tr>
+                    <th>Room</th>
+                    <th>Device</th>
+                    <th>Nest Node</th>
+                    <th>Band / Channel</th>
+                    <th>RSSI / Link</th>
+                    <th>LAN Down / Up</th>
+                    <th>LAN RTT / Jitter</th>
+                  </tr>
+                </thead>
+                <tbody id="wt-history-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 6: INCIDENTS & CHANGES -->
+      <div id="panel-incidents" role="tabpanel" aria-labelledby="tab-incidents" hidden="until-found">
+        <div class="panel-inner two-col">
+          <div class="card">
+            <h2>Logged &amp; Auto-Detected Incidents</h2>
+            <div id="incidents-list" class="event-list"></div>
+          </div>
+          <div class="card">
+            <h2>Configuration Change Timeline</h2>
+            <p class="hint">Log every Mac, Livebox 5, or Nest Wifi Pro setting change here to compare before/after stability on the Multi-Day Timeline.</p>
+            <div id="changes-list" class="event-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Modal: Mark Issue -->
+  <dialog id="dialog-incident" closedby="any" aria-labelledby="dlg-inc-title">
+    <h1 id="dlg-inc-title">Mark Network Issue</h1>
+    <form method="dialog" id="form-incident">
+      <label>
+        Category
+        <select id="inc-category" autofocus>
+          <option value="meet_glitch">Google Meet connectivity warning</option>
+          <option value="drop">Complete connection drop / freeze</option>
+          <option value="slow_wifi">Slow Wi-Fi / buffering</option>
+          <option value="manual">Other network issue</option>
+        </select>
+      </label>
+      <label>
+        What happened?
+        <input type="text" id="inc-note" value="Google Meet showed poor connection / froze" required>
+      </label>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-ghost">Cancel</button>
+        <button type="submit" value="save" class="btn btn-danger">Log Incident &amp; Snapshot</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Modal: Log Config Change -->
+  <dialog id="dialog-change" closedby="any" aria-labelledby="dlg-chg-title">
+    <h1 id="dlg-chg-title">Log Configuration Change</h1>
+    <form method="dialog" id="form-change">
+      <label>
+        Scope
+        <select id="chg-scope" autofocus>
+          <option value="mac">Mac (alexismp-mac)</option>
+          <option value="livebox">Orange Livebox 5</option>
+          <option value="nest">Google Nest Wifi Pro</option>
+          <option value="physical">Physical Placement / Cable</option>
+        </select>
+      </label>
+      <label>
+        Change Summary
+        <input type="text" id="chg-title" placeholder="e.g. Disabled Wi-Fi on Mac while docked" required>
+      </label>
+      <label>
+        Details (optional)
+        <textarea id="chg-details" rows="3" placeholder="Exact old/new values for before/after comparison"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-ghost">Cancel</button>
+        <button type="submit" value="save" class="btn btn-primary">Save Marker</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Modal: Livebox Local API Credentials -->
+  <dialog id="dialog-settings" closedby="any" aria-labelledby="dlg-set-title">
+    <h1 id="dlg-set-title">Orange Livebox 5 Local API</h1>
+    <p class="hint">
+      Even if devices run behind Nest Wifi Pro, <code>http://192.168.1.1</code> is reachable locally.
+      Entering your Livebox admin password (stored locally in SQLite, never sent anywhere else) unlocks GPON fiber optical RX/TX power (dBm), Livebox Wi-Fi channel audit, DMZ verification, and Livebox host table sync.
+    </p>
+    <form method="dialog" id="form-settings">
+      <label>
+        Livebox Admin Password (default: first 8 chars of Livebox Wi-Fi key)
+        <input type="password" id="lb-password" autocomplete="off" autofocus placeholder="Leave blank to keep unauthenticated mode">
+      </label>
+      <p id="lb-test-result" class="hint" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-ghost">Close</button>
+        <button type="submit" value="save" class="btn btn-primary">Authenticate &amp; Poll Livebox</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
