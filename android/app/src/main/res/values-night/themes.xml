@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NetShooter" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Core dark surfaces matching NetShooter Web Dashboard -->
+        <item name="android:colorBackground">@color/ns_bg</item>
+        <item name="colorSurface">@color/ns_surface</item>
+        <item name="colorOnSurface">@color/ns_text</item>
+        <item name="colorSurfaceVariant">@color/ns_surface_2</item>
+        <item name="colorOnSurfaceVariant">@color/ns_muted</item>
+        <item name="colorSurfaceContainerLowest">@color/ns_surface</item>
+        <item name="colorSurfaceContainerLow">@color/ns_surface</item>
+        <item name="colorSurfaceContainer">@color/ns_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/ns_surface_2</item>
+        <item name="colorSurfaceContainerHighest">@color/ns_surface_2</item>
+        <item name="colorOutline">@color/ns_outline</item>
+        <item name="colorOutlineVariant">@color/ns_border</item>
+
+        <!-- Brand & semantic colors (NetShooter Sky Blue + Dark Slate) -->
+        <item name="colorPrimary">@color/ns_accent</item>
+        <item name="colorOnPrimary">@color/ns_on_accent</item>
+        <item name="colorPrimaryContainer">@color/ns_accent_container</item>
+        <item name="colorOnPrimaryContainer">@color/ns_on_accent_container</item>
+
+        <item name="colorSecondary">@color/ns_accent</item>
+        <item name="colorOnSecondary">@color/ns_on_accent</item>
+        <item name="colorSecondaryContainer">@color/ns_accent_container</item>
+        <item name="colorOnSecondaryContainer">@color/ns_on_accent_container</item>
+
+        <item name="colorTertiary">@color/ns_teal</item>
+        <item name="colorOnTertiary">@color/ns_on_accent</item>
+
+        <item name="colorError">@color/ns_danger</item>
+        <item name="colorOnError">@color/ns_on_danger</item>
+        <item name="colorErrorContainer">@color/ns_danger_container</item>
+        <item name="colorOnErrorContainer">@color/ns_on_danger_container</item>
+
+        <item name="colorSurfaceInverse">#E6EDF3</item>
+        <item name="colorOnSurfaceInverse">#0D1117</item>
+        <item name="colorPrimaryInverse">#1A62E8</item>
+
+        <!-- Dark flat status & navigation bars -->
+        <item name="android:statusBarColor">@color/ns_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/ns_bg</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <item name="materialCardViewStyle">@style/Widget.NetShooter.Card</item>
+        <item name="chipStyle">@style/Widget.NetShooter.Chip</item>
+    </style>
+</resources>

@@ -16,7 +16,7 @@
         android:label="NetShooter RF"
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
-        android:theme="@style/Theme.Material3.DayNight.NoActionBar">
+        android:theme="@style/Theme.NetShooter">
         <activity
             android:name=".MainActivity"
             android:exported="true">

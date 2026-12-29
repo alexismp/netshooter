@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- NetShooter Light Palette (synced 1:1 with web/styles.css) -->
+    <color name="ns_bg">#F4F6FA</color>
+    <color name="ns_surface">#FFFFFF</color>
+    <color name="ns_surface_2">#EEF2F7</color>
+    <color name="ns_border">#D7DEE8</color>
+    <color name="ns_outline">#C1CCD9</color>
+    <color name="ns_text">#131A24</color>
+    <color name="ns_muted">#556274</color>
+
+    <color name="ns_accent">#1A62E8</color>
+    <color name="ns_on_accent">#FFFFFF</color>
+    <color name="ns_accent_container">#DCE8FC</color>
+    <color name="ns_on_accent_container">#0F3A9E</color>
+
+    <color name="ns_danger">#C92A2A</color>
+    <color name="ns_on_danger">#FFFFFF</color>
+    <color name="ns_danger_container">#FDECEC</color>
+    <color name="ns_on_danger_container">#8B1A1A</color>
+
+    <color name="ns_warn">#B45309</color>
+    <color name="ns_ok">#15803D</color>
+    <color name="ns_teal">#0D9488</color>
+</resources>

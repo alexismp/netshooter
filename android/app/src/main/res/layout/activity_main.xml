@@ -5,21 +5,32 @@
     android:id="@+id/root_coordinator"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/ns_bg"
     android:fitsSystemWindows="true">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:liftOnScroll="true">
+        android:background="@color/ns_surface"
+        app:elevation="0dp"
+        app:liftOnScroll="false">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/top_app_bar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
+            android:background="@color/ns_surface"
             app:logo="@drawable/ic_netshooter_logo"
             app:titleMarginStart="14dp"
             app:title="NetShooter RF"
-            app:subtitle="Livebox 5 + Nest Wifi Pro Scanner" />
+            app:subtitle="Livebox 5 + Nest Wifi Pro Scanner"
+            app:titleTextAppearance="@style/TextAppearance.NetShooter.ToolbarTitle"
+            app:subtitleTextAppearance="@style/TextAppearance.NetShooter.ToolbarSubtitle" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ns_border" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -36,12 +47,10 @@
 
             <!-- HERO LIVE RF CARD -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NetShooter.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                app:cardCornerRadius="20dp"
-                app:strokeWidth="1dp"
-                app:cardElevation="2dp">
+                android:layout_marginBottom="14dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -101,6 +110,8 @@
                         android:layout_marginBottom="14dp"
                         android:max="100"
                         android:progress="0"
+                        app:indicatorColor="@color/ns_accent"
+                        app:trackColor="@color/ns_surface_2"
                         app:trackCornerRadius="6dp"
                         app:trackThickness="8dp" />
 
@@ -179,11 +190,10 @@
 
             <!-- ROOM SURVEY CARD -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NetShooter.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                app:cardCornerRadius="20dp"
-                app:strokeWidth="1dp">
+                android:layout_marginBottom="14dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -217,7 +227,12 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:hint="Room name">
+                        android:hint="Room name"
+                        app:boxCornerRadiusTopStart="10dp"
+                        app:boxCornerRadiusTopEnd="10dp"
+                        app:boxCornerRadiusBottomStart="10dp"
+                        app:boxCornerRadiusBottomEnd="10dp"
+                        app:boxStrokeColor="@color/ns_accent">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_room"
@@ -234,20 +249,19 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_run_survey"
+                            style="@style/Widget.NetShooter.Button.Primary"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginEnd="8dp"
-                            android:text="Run Room Survey"
-                            app:cornerRadius="14dp" />
+                            android:text="Run Room Survey" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_mark_issue"
-                            style="@style/Widget.Material3.Button.TonalButton"
+                            style="@style/Widget.NetShooter.Button.Danger"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Mark Issue"
-                            app:cornerRadius="14dp" />
+                            android:text="Mark Issue" />
                     </LinearLayout>
 
                     <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -256,7 +270,9 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:indeterminate="true"
-                        android:visibility="gone" />
+                        android:visibility="gone"
+                        app:indicatorColor="@color/ns_accent"
+                        app:trackColor="@color/ns_surface_2" />
 
                     <TextView
                         android:id="@+id/tv_survey_status"
@@ -314,11 +330,10 @@
 
             <!-- CHANNEL SPECTRUM & NEARBY APs CARD -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NetShooter.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                app:cardCornerRadius="20dp"
-                app:strokeWidth="1dp">
+                android:layout_marginBottom="14dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -342,11 +357,10 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_scan_channels"
-                            style="@style/Widget.Material3.Button.TonalButton"
+                            style="@style/Widget.NetShooter.Button.Secondary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Scan"
-                            app:cornerRadius="12dp" />
+                            android:text="Scan" />
                     </LinearLayout>
 
                     <com.google.android.material.chip.ChipGroup
@@ -356,10 +370,10 @@
                         android:layout_marginTop="6dp"
                         app:singleSelection="true"
                         app:selectionRequired="true">
-                        <com.google.android.material.chip.Chip android:id="@+id/chip_all" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="All" android:checked="true" />
-                        <com.google.android.material.chip.Chip android:id="@+id/chip_24" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2.4 GHz" />
-                        <com.google.android.material.chip.Chip android:id="@+id/chip_5" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5 GHz" />
-                        <com.google.android.material.chip.Chip android:id="@+id/chip_6" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="6 GHz" />
+                        <com.google.android.material.chip.Chip android:id="@+id/chip_all" style="@style/Widget.NetShooter.Chip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="All" android:checked="true" />
+                        <com.google.android.material.chip.Chip android:id="@+id/chip_24" style="@style/Widget.NetShooter.Chip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2.4 GHz" />
+                        <com.google.android.material.chip.Chip android:id="@+id/chip_5" style="@style/Widget.NetShooter.Chip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5 GHz" />
+                        <com.google.android.material.chip.Chip android:id="@+id/chip_6" style="@style/Widget.NetShooter.Chip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="6 GHz" />
                     </com.google.android.material.chip.ChipGroup>
 
                     <LinearLayout
@@ -373,11 +387,10 @@
 
             <!-- ROAMING HANDOFF LOG CARD -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NetShooter.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                app:cardCornerRadius="20dp"
-                app:strokeWidth="1dp">
+                android:layout_marginBottom="14dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -419,11 +432,10 @@
 
             <!-- SERVER & NODE LABELING CARD -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NetShooter.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                app:cardCornerRadius="20dp"
-                app:strokeWidth="1dp">
+                android:layout_marginBottom="24dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -443,7 +455,12 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:hint="NetShooter Mac Server URL">
+                        android:hint="NetShooter Mac Server URL"
+                        app:boxCornerRadiusTopStart="10dp"
+                        app:boxCornerRadiusTopEnd="10dp"
+                        app:boxCornerRadiusBottomStart="10dp"
+                        app:boxCornerRadiusBottomEnd="10dp"
+                        app:boxStrokeColor="@color/ns_accent">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_server_url"
@@ -466,7 +483,12 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginEnd="8dp"
-                            android:hint="Label connected BSSID">
+                            android:hint="Label connected BSSID"
+                            app:boxCornerRadiusTopStart="10dp"
+                            app:boxCornerRadiusTopEnd="10dp"
+                            app:boxCornerRadiusBottomStart="10dp"
+                            app:boxCornerRadiusBottomEnd="10dp"
+                            app:boxStrokeColor="@color/ns_accent">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/et_node_label"
@@ -476,11 +498,10 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_save_label"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            style="@style/Widget.NetShooter.Button.Secondary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Name AP"
-                            app:cornerRadius="12dp" />
+                            android:text="Name AP" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

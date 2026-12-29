@@ -28,6 +28,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
@@ -152,10 +153,16 @@ class MainActivity : AppCompatActivity() {
             "Entrée", "Bureau", "Salon", "Cuisine",
             "Chambre parents", "Salle de bains", "2ème étage", "Chambre Aleka", "Cuisine d'été"
         )
+        val dp = resources.displayMetrics.density
         rooms.forEach { name ->
             val chip = Chip(this).apply {
                 text = name
                 isCheckable = true
+                chipBackgroundColor = AppCompatResources.getColorStateList(context, R.color.ns_chip_bg)
+                chipStrokeColor = AppCompatResources.getColorStateList(context, R.color.ns_chip_stroke)
+                chipStrokeWidth = 1f * dp
+                setTextColor(AppCompatResources.getColorStateList(context, R.color.ns_chip_text))
+                checkedIconTint = AppCompatResources.getColorStateList(context, R.color.ns_on_accent_container)
                 setOnClickListener { etRoom.setText(name) }
             }
             roomChips.addView(chip)
@@ -250,10 +257,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun rssiColor(rssi: Int): Int = when {
-        rssi >= -55 -> Color.parseColor("#16A34A") // Emerald
-        rssi >= -67 -> Color.parseColor("#0D9488") // Teal
-        rssi >= -75 -> Color.parseColor("#D97706") // Amber
-        else -> Color.parseColor("#DC2626")        // Red
+        rssi >= -55 -> ContextCompat.getColor(this, R.color.ns_ok)
+        rssi >= -67 -> ContextCompat.getColor(this, R.color.ns_teal)
+        rssi >= -75 -> ContextCompat.getColor(this, R.color.ns_warn)
+        else -> ContextCompat.getColor(this, R.color.ns_danger)
     }
 
     private fun rssiQualityLabel(rssi: Int): String = when {
@@ -279,7 +286,7 @@ class MainActivity : AppCompatActivity() {
                     tvSsidBssid.text = "${snap.ssid} · ${snap.bssid}"
 
                     tvRssiBadge.text = "${snap.rssiDbm} dBm · ${rssiQualityLabel(snap.rssiDbm)}"
-                    tvRssiBadge.setTextColor(Color.WHITE)
+                    tvRssiBadge.setTextColor(ContextCompat.getColor(this@MainActivity, R.color.ns_on_accent))
                     tvRssiBadge.background = GradientDrawable().apply {
                         cornerRadius = 999f
                         setColor(color)
@@ -370,7 +377,7 @@ class MainActivity : AppCompatActivity() {
                 text = "$title$overlapTag"
                 textSize = 13.5f
                 setTypeface(null, Typeface.BOLD)
-                if (overlapTag.isNotEmpty()) setTextColor(Color.parseColor("#D97706"))
+                if (overlapTag.isNotEmpty()) setTextColor(ContextCompat.getColor(this@MainActivity, R.color.ns_warn))
             })
             left.addView(TextView(this).apply {
                 text = "${ap.band} · Ch ${ap.channel} (${ap.widthMhz}MHz) · ${ap.bssid}"
@@ -383,7 +390,7 @@ class MainActivity : AppCompatActivity() {
                 text = "${ap.rssiDbm} dBm"
                 textSize = 12f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.WHITE)
+                setTextColor(ContextCompat.getColor(this@MainActivity, R.color.ns_on_accent))
                 setPadding((8 * dp).toInt(), (3 * dp).toInt(), (8 * dp).toInt(), (3 * dp).toInt())
                 background = GradientDrawable().apply {
                     cornerRadius = 999f
