@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <!-- Rounded app badge -->
+    <path android:pathData="M128,16 L384,16 Q496,16 496,128 L496,384 Q496,496 384,496 L128,496 Q16,496 16,384 L16,128 Q16,16 128,16 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="16"
+                android:startY="16"
+                android:endX="496"
+                android:endY="496">
+                <item android:offset="0.0" android:color="#FF2563EB" />
+                <item android:offset="0.55" android:color="#FF1A56DB" />
+                <item android:offset="1.0" android:color="#FF172554" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Precision diagnostic reticle -->
+    <path
+        android:pathData="M294,113 A148,148 0 0,1 399,218 M399,294 A148,148 0 0,1 294,399 M218,399 A148,148 0 0,1 113,294 M113,218 A148,148 0 0,1 218,113"
+        android:strokeColor="#F5FFFFFF"
+        android:strokeWidth="22"
+        android:strokeLineCap="round" />
+
+    <!-- Cardinal crosshair ticks -->
+    <path
+        android:pathData="M256,76 L256,134 M256,378 L256,436 M76,256 L134,256 M378,256 L436,256"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="22"
+        android:strokeLineCap="round" />
+
+    <!-- RF / Wi-Fi signal arcs -->
+    <path
+        android:pathData="M188,228 A96,96 0 0,1 324,228"
+        android:strokeColor="#FF7DD3FC"
+        android:strokeWidth="24"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M216,258 A56,56 0 0,1 296,258"
+        android:strokeColor="#FFBAE6FD"
+        android:strokeWidth="24"
+        android:strokeLineCap="round" />
+
+    <!-- Live telemetry bullseye pulse -->
+    <path
+        android:pathData="M256,266 A32,32 0 1,1 255.9,266 Z"
+        android:fillColor="#4034D399" />
+    <path
+        android:pathData="M256,278 A20,20 0 1,1 255.9,278 Z"
+        android:fillColor="#FF34D399" />
+</vector>

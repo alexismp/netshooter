@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Precision diagnostic reticle (4 broken quarter arcs inside 66dp safe zone) -->
+    <path
+        android:pathData="M60.54,29.37 A25.49,25.49 0 0,1 78.63,47.46"
+        android:strokeColor="#F5FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M78.63,60.54 A25.49,25.49 0 0,1 60.54,78.63"
+        android:strokeColor="#F5FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M47.46,78.63 A25.49,25.49 0 0,1 29.37,60.54"
+        android:strokeColor="#F5FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M29.37,47.46 A25.49,25.49 0 0,1 47.46,29.37"
+        android:strokeColor="#F5FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round" />
+
+    <!-- Cardinal crosshair ticks -->
+    <path
+        android:pathData="M54,23.0 L54,33.0 M54,75.0 L54,85.0 M23.0,54 L33.0,54 M75.0,54 L85.0,54"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round" />
+
+    <!-- RF / Wi-Fi signal arcs -->
+    <path
+        android:pathData="M42.29,49.18 A16.53,16.53 0 0,1 65.71,49.18"
+        android:strokeColor="#FF7DD3FC"
+        android:strokeWidth="3.8"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M47.11,54.34 A9.64,9.64 0 0,1 60.89,54.34"
+        android:strokeColor="#FFBAE6FD"
+        android:strokeWidth="3.8"
+        android:strokeLineCap="round" />
+
+    <!-- Live telemetry bullseye pulse -->
+    <path
+        android:pathData="M54,55.73 A5.5,5.5 0 1,1 53.99,55.73 Z"
+        android:fillColor="#4034D399" />
+    <path
+        android:pathData="M54,57.73 A3.5,3.5 0 1,1 53.99,57.73 Z"
+        android:fillColor="#FF34D399" />
+</vector>
