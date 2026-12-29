@@ -10,6 +10,11 @@
 
 Multi-day network observability daemon, automated hardware/software/RF audit engine, interactive Web Dashboard, and native Android Wi-Fi RF Scanner—born to troubleshoot an **Orange Livebox 5 (Livebox Up Fibre)** + **4-node Google Nest Wifi Pro** home network, and designed to take the guesswork out of stubborn home-network glitches.
 
+*Why "NetShooter"? While hunting down elusive network bugs can be fun, this is not a game—the name is simply a contraction of **Net**work Trouble**shooter**.*
+
+> [!NOTE]
+> **Easy to adapt to your own setup:** NetShooter does not use any proprietary hooks or vendor-locked SDKs—it relies on standard network probes, local status endpoints, and open Web/Android APIs. While it was built on macOS for an Orange Livebox 5 and Google Nest Wifi Pro, it can easily be adapted to other ISPs, other routers/devices, or even other operating systems with the help of AI Agents such as Google's Gemini.
+
 ## The Story: Why NetShooter Exists
 
 You have gigabit fiber. You have a Wi-Fi 6E mesh network. You might even be plugged into Ethernet at your desk. Yet right in the middle of an important Google Meet call, the dreaded *"Your connection is unstable"* banner appears and everyone freezes for five seconds. By the time you open a speed-test tab, it cheerfully reports 900 Mbps and tells you nothing is wrong.
