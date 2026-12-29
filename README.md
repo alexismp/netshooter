@@ -92,3 +92,15 @@ Open **NetShooter RF**, grant Location / Nearby Wi-Fi Devices permission, enter 
 - Live **roaming handoff log** as you walk between rooms
 - Nearby AP **channel overlap scans** uploaded straight to the Mac dashboard
 - Local LAN download/upload/jitter walk-tests (isolating Wi-Fi + 6 GHz mesh backhaul from Orange Fiber)
+
+---
+
+## License
+
+This project is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.
+
+---
+
+## Disclaimer
+
+This is not an official Google project.
