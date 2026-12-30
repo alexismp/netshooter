@@ -8,6 +8,12 @@
   <strong>Home Network Troubleshooting &amp; Multi-Day Observability Suite</strong>
 </p>
 
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-1a62e8.svg" alt="License: Apache 2.0" /></a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-1a62e8.svg" alt="Python 3.11+" />
+  <img src="https://img.shields.io/badge/Android-Material_3-15803d.svg" alt="Android Material 3" />
+</p>
+
 Multi-day network observability daemon, automated hardware/software/RF audit engine, interactive Web Dashboard, and native Android Wi-Fi RF Scanner—born to troubleshoot an **Orange Livebox 5 (Livebox Up Fibre)** + **4-node Google Nest Wifi Pro** home network, and designed to take the guesswork out of stubborn home-network glitches.
 
 *Why "NetShooter"? While hunting down elusive network bugs can be fun, this is not a game—the name is simply a contraction of **Net**work Trouble**shooter**.*
