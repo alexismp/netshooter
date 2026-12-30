@@ -1,18 +1,14 @@
-# How to Contribute
+# Contributing to NetShooter
 
-We'd love to accept your patches and contributions to this project.
+Contributions, bug reports, and adaptations for additional ISPs, routers, mesh systems, and operating systems are welcome!
 
-## Contributor License Agreement
+## Pull Requests
 
-Contributions to this project must be accompanied by a Contributor License
-Agreement (CLA). You (or your employer) retain the copyright to your
-contribution; this simply gives permission to use and redistribute your
-contributions as part of the project.
+1. Fork the repository and create a feature branch.
+2. Make your changes and add/update tests (`pytest`) where applicable.
+3. Ensure new source files include the Apache License 2.0 header.
+4. Open a pull request describing what you changed and why.
 
-If you have not already done so, please visit
-<https://cla.developers.google.com/> to sign your CLA before submitting a pull
-request.
+## Licensing
 
-## Community Guidelines
-
-This project follows [Google's Open Source Community Guidelines](https://opensource.google/conduct/).
+By contributing to this repository, you agree that your contributions will be licensed under the [Apache License, Version 2.0](LICENSE).

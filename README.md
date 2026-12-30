@@ -103,9 +103,3 @@ Open **NetShooter RF**, grant Location / Nearby Wi-Fi Devices permission, enter 
 ## License
 
 This project is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.
-
----
-
-## Disclaimer
-
-This is not an official Google project.
