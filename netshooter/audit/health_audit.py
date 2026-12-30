@@ -189,7 +189,7 @@ def run_health_audit(
             penalty=3,
         )
 
-    # 3. Probe-level diagnostics — evaluate Mac's actual wired first-hop gateway (Entryway if behind Nest, else Livebox)
+    # 3. Probe-level diagnostics: evaluate Mac's actual wired first-hop gateway (Entryway if behind Nest, else Livebox)
     by_label = {p["label"]: p for p in probe_summary}
     behind_nest = bool(eth and (eth.get("ipv4") or "").startswith("192.168.86."))
     gw_probe = by_label.get("entryway_lan") if behind_nest else by_label.get("livebox_lan")
@@ -378,7 +378,7 @@ def run_health_audit(
                 "livebox_unauth_only",
                 "livebox",
                 "info",
-                f"Livebox 5 WAN is up ({lb.get('gpon_state')}) — full audit needs admin check",
+                f"Livebox 5 WAN is up ({lb.get('gpon_state')}) - full audit needs admin check",
                 f"Firmware {lb.get('firmware')}. Authenticated GPON dBm / DMZ / Wi-Fi channel checks not yet configured.",
                 "In Livebox 5 UI (http://192.168.1.1 or espace-client.orange.fr): (1) Move L91048814 & Pixel Watch off Livebox Wi-Fi, "
                 "(2) Disable Livebox 2.4 GHz Wi-Fi (keeps Décodeur TV on 5 GHz only and eliminates Ch 1 overlap), "
@@ -410,7 +410,7 @@ def run_health_audit(
                 penalty=12,
             )
 
-    # 7. RF Channel Overlap check — prefer unredacted Android scans over macOS <redacted> scans, ignore faint neighbors (<-78 dBm)
+    # 7. RF Channel Overlap check: prefer unredacted Android scans over macOS <redacted> scans, ignore faint neighbors (<-78 dBm)
     latest_aps: list[dict[str, Any]] = []
     android_surveys = [s for s in rf_surveys if s.get("source") == "android" and s.get("nearby_aps")]
     for s in (android_surveys or rf_surveys):

@@ -130,15 +130,15 @@ def _cmd_report(hours: float) -> int:
         rtts = [p["avg_rtt"] for p in pts if p["avg_rtt"] is not None]
         maxs = [p["max_rtt"] for p in pts if p["max_rtt"] is not None]
         losses = [p["loss_pct"] for p in pts]
-        avg_r = f"{sum(rtts)/len(rtts):.2f}" if rtts else "—"
-        max_r = f"{max(maxs):.2f}" if maxs else "—"
+        avg_r = f"{sum(rtts)/len(rtts):.2f}" if rtts else "--"
+        max_r = f"{max(maxs):.2f}" if maxs else "--"
         avg_l = f"{sum(losses)/len(losses):.2f}" if losses else "0.00"
         print(f"| `{label}` | {len(pts)} | {avg_r} | {max_r} | {avg_l} |")
 
     print(f"\n## Incidents ({len(incidents)})\n")
     for inc in incidents[:20]:
         ts_str = dt.datetime.fromtimestamp(inc["ts"]).strftime("%Y-%m-%d %H:%M:%S")
-        print(f"- **{ts_str}** [{inc['source']}/{inc['category']}]: {inc['note']} — _{inc['auto_diagnosis']}_")
+        print(f"- **{ts_str}** [{inc['source']}/{inc['category']}]: {inc['note']} - _{inc['auto_diagnosis']}_")
 
     print(f"\n## Logged Configuration Changes ({len(changes)})\n")
     for ch in changes[:20]:

@@ -39,7 +39,7 @@ const state = {
 };
 
 function fmtTime(ts) {
-  if (!ts) return "—";
+  if (!ts) return "--";
   return new Date(ts * 1000).toLocaleString([], {
     month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit",
   });
@@ -259,9 +259,9 @@ function renderOverview(data) {
     <tr>
       <th>${esc(SERIES_COLORS[p.label]?.name || p.label)}</th>
       <td><code>${esc(p.target)}</code></td>
-      <td>${p.avg_rtt != null ? `${p.avg_rtt} ms` : "—"}</td>
-      <td>${p.max_rtt != null ? `${p.max_rtt} ms` : "—"}</td>
-      <td>${p.avg_jitter != null ? `${p.avg_jitter} ms` : "—"}</td>
+      <td>${p.avg_rtt != null ? `${p.avg_rtt} ms` : "--"}</td>
+      <td>${p.max_rtt != null ? `${p.max_rtt} ms` : "--"}</td>
+      <td>${p.avg_jitter != null ? `${p.avg_jitter} ms` : "--"}</td>
       <td class="${p.loss_pct > 0 ? "status-crit" : "status-ok"}">${p.loss_pct}%</td>
     </tr>
   `).join("");
@@ -274,12 +274,12 @@ function renderOverview(data) {
         <tr>
           <th>${fmtTime(r.ts)}</th>
           <td><code>${esc(r.iface)}</code></td>
-          <td>${r.down_mbps ?? "—"}↓ / ${r.up_mbps ?? "—"}↑ Mbps</td>
-          <td>${r.idle_ms ?? "—"} ms</td>
-          <td>${r.loaded_ms ?? "—"} ms (<strong>${r.rpm ?? "—"} RPM</strong> · ${esc(r.rating)})</td>
+          <td>${r.down_mbps ?? "--"}↓ / ${r.up_mbps ?? "--"}↑ Mbps</td>
+          <td>${r.idle_ms ?? "--"} ms</td>
+          <td>${r.loaded_ms ?? "--"} ms (<strong>${r.rpm ?? "--"} RPM</strong> · ${esc(r.rating)})</td>
         </tr>
       `).join("")
-    : `<tr><td colspan="5" class="hint">No bufferbloat runs yet — click "Test Bufferbloat" above when not on a call.</td></tr>`;
+    : `<tr><td colspan="5" class="hint">No bufferbloat runs yet; click "Test Bufferbloat" above when not on a call.</td></tr>`;
 }
 
 function renderAudit(audit, routers) {
@@ -298,19 +298,19 @@ function renderAudit(audit, routers) {
 
   const lb = routers?.livebox || {};
   document.getElementById("livebox-details").innerHTML = [
-    ["GPON State", lb.gpon_state || "—"],
-    ["Firmware", lb.firmware || "—"],
+    ["GPON State", lb.gpon_state || "--"],
+    ["Firmware", lb.firmware || "--"],
     ["Optical RX / TX", lb.gpon_rx_dbm != null ? `${lb.gpon_rx_dbm} / ${lb.gpon_tx_dbm} dBm` : "Auth required"],
-    ["Livebox 2.4 / 5 GHz", `${lb.wifi_24_channel || "—"} / ${lb.wifi_5_channel || "—"}`],
+    ["Livebox 2.4 / 5 GHz", `${lb.wifi_24_channel || "--"} / ${lb.wifi_5_channel || "--"}`],
     ["DMZ Target", lb.dmz_ip || "Unverified / Off"],
   ].map(([k, v]) => `<div class="kv-item"><strong>${esc(k)}</strong>${esc(v)}</div>`).join("");
 
   const nest = routers?.nest || {};
   document.getElementById("nest-details").innerHTML = [
-    ["WAN IP", nest.wan_ip || "—"],
-    ["Firmware", `${nest.firmware || "—"} (${nest.update_channel || "—"})`],
+    ["WAN IP", nest.wan_ip || "--"],
+    ["Firmware", `${nest.firmware || "--"} (${nest.update_channel || "--"})`],
     ["Backhaul", nest.lan_link ? "Wired Ethernet" : `Wireless 6 GHz Ch ${nest.mesh_channel || "37"}`],
-    ["Uptime", nest.uptime_s ? `${(nest.uptime_s / 3600).toFixed(1)} hours` : "—"],
+    ["Uptime", nest.uptime_s ? `${(nest.uptime_s / 3600).toFixed(1)} hours` : "--"],
   ].map(([k, v]) => `<div class="kv-item"><strong>${esc(k)}</strong>${esc(v)}</div>`).join("");
 }
 
@@ -335,7 +335,7 @@ function renderDevices() {
       <td>${d.is_randomized_mac
         ? '<span class="badge badge-warning">Randomized MAC</span>'
         : '<span class="badge badge-ok">Hardware MAC</span>'}</td>
-      <td>${esc((d.mdns_services || []).join(", ") || "—")}</td>
+      <td>${esc((d.mdns_services || []).join(", ") || "--")}</td>
       <td>
         <form class="inline-label-form" data-mac="${esc(d.mac)}">
           <input type="text" value="${esc(d.user_label)}" placeholder="Name it…" aria-label="Custom label for ${esc(d.mac)}">
@@ -386,11 +386,11 @@ function renderRf(data) {
     <tr>
       <th>${esc(s.room)}<br><span class="hint">${fmtTime(s.ts)}</span></th>
       <td><span class="badge badge-info">${esc(s.source)}</span> ${esc(s.device_name)}</td>
-      <td>${esc(s.node_label || s.connected_ssid || "—")}<br><code>${esc(s.connected_bssid)}</code></td>
-      <td>${esc(s.band || "—")} ${s.channel ? `Ch ${s.channel}` : ""} ${s.width_mhz ? `(${s.width_mhz} MHz)` : ""}</td>
-      <td>${s.rssi_dbm != null ? `<strong>${s.rssi_dbm} dBm</strong>` : "—"} ${s.link_mbps ? `/ ${s.link_mbps} Mbps` : ""}</td>
-      <td>${s.lan_down_mbps != null ? `${s.lan_down_mbps}↓ / ${s.lan_up_mbps ?? "—"}↑ Mbps` : "—"}</td>
-      <td>${s.lan_rtt_ms != null ? `${s.lan_rtt_ms} ms (±${s.lan_jitter_ms ?? "—"} ms)` : "—"}</td>
+      <td>${esc(s.node_label || s.connected_ssid || "--")}<br><code>${esc(s.connected_bssid)}</code></td>
+      <td>${esc(s.band || "--")} ${s.channel ? `Ch ${s.channel}` : ""} ${s.width_mhz ? `(${s.width_mhz} MHz)` : ""}</td>
+      <td>${s.rssi_dbm != null ? `<strong>${s.rssi_dbm} dBm</strong>` : "--"} ${s.link_mbps ? `/ ${s.link_mbps} Mbps` : ""}</td>
+      <td>${s.lan_down_mbps != null ? `${s.lan_down_mbps}↓ / ${s.lan_up_mbps ?? "--"}↑ Mbps` : "--"}</td>
+      <td>${s.lan_rtt_ms != null ? `${s.lan_rtt_ms} ms (±${s.lan_jitter_ms ?? "--"} ms)` : "--"}</td>
     </tr>
   `).join("");
   tbody.innerHTML = rowsHtml;
@@ -799,7 +799,7 @@ async function runWalkTest() {
 
     document.getElementById("wt-down").textContent = `${downMbps.toFixed(1)} Mbps`;
     document.getElementById("wt-up").textContent = `${upMbps.toFixed(1)} Mbps`;
-    document.getElementById("wt-rtt").textContent = avgRtt != null ? `${avgRtt.toFixed(1)} ms` : "—";
+    document.getElementById("wt-rtt").textContent = avgRtt != null ? `${avgRtt.toFixed(1)} ms` : "--";
     document.getElementById("wt-jitter").textContent = `${jitter.toFixed(1)} ms (${lossPct.toFixed(0)}% loss)`;
 
     await fetchJson("/api/rf-surveys", {
@@ -906,7 +906,7 @@ function initModalsAndActions() {
         body: JSON.stringify({ password: pw }),
       });
       document.getElementById("lb-test-result").textContent = res.authenticated
-        ? `Authenticated! GPON RX: ${res.gpon_rx_dbm ?? "—"} dBm, Wi-Fi 2.4/5: ${res.wifi_24_channel}/${res.wifi_5_channel}, DMZ: ${res.dmz_ip || "Off"}`
+        ? `Authenticated! GPON RX: ${res.gpon_rx_dbm ?? "--"} dBm, Wi-Fi 2.4/5: ${res.wifi_24_channel}/${res.wifi_5_channel}, DMZ: ${res.dmz_ip || "Off"}`
         : `Auth failed: ${res.auth_error || "Check password"}`;
       await refreshOverview();
     }

@@ -282,7 +282,7 @@ def diagnose_layer(by_label: dict[str, dict[str, Any]], failing: list[str]) -> s
     if v6_bad and not v4_bad:
         return (
             "IPv6 internet (2001:4860:4860::8888) failed while IPv4 stayed healthy. "
-            "Orange IPv6 routing/RA glitch — this causes intermittent pauses in dual-stack apps like Chrome/Meet."
+            "Orange IPv6 routing/RA glitch; this causes intermittent pauses in dual-stack apps like Chrome/Meet."
         )
     if stun_bad and not v4_bad:
         return (
