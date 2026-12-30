@@ -6,6 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "netshooter"
 version = "0.1.0"
 description = "Home network troubleshooting, multi-day observability, and Wi-Fi coverage suite for Orange Livebox 5 + Google Nest Wifi Pro"
+readme = "README.md"
+license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",
@@ -14,6 +16,11 @@ dependencies = [
     "pydantic>=2.9.0",
     "python-dotenv>=1.0.1",
 ]
+
+[project.urls]
+Homepage = "https://github.com/alexismp/netshooter"
+Repository = "https://github.com/alexismp/netshooter"
+Issues = "https://github.com/alexismp/netshooter/issues"
 
 [project.optional-dependencies]
 dev = [
@@ -26,3 +33,6 @@ netshooter = "netshooter.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["netshooter*"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
