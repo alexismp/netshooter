@@ -5,7 +5,7 @@ Contributions, bug reports, and adaptations for additional ISPs, routers, mesh s
 ## Pull Requests
 
 1. Fork the repository and create a feature branch.
-2. Make your changes and add/update tests (`pytest`) where applicable.
+2. Make your changes and add/update tests (`go test -race ./...`) where applicable.
 3. Ensure new source files include the Apache License 2.0 header.
 4. Open a pull request describing what you changed and why.
 

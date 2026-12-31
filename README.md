@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-1a62e8.svg" alt="License: Apache 2.0" /></a>
-  <img src="https://img.shields.io/badge/Python-3.11%2B-1a62e8.svg" alt="Python 3.11+" />
+  <img src="https://img.shields.io/badge/Go-1.23%2B-1a62e8.svg" alt="Go 1.23+" />
   <img src="https://img.shields.io/badge/Android-Material_3-15803d.svg" alt="Android Material 3" />
 </p>
 
@@ -69,9 +69,14 @@ Walk room to room with your phone to inspect live node attachment (BSSID), `2.4 
 
 ## Quick Start
 
+NetShooter builds into a single self-contained pure-Go binary (with pure-Go SQLite, native unprivileged ICMP, and the Web Dashboard embedded via `//go:embed`):
+
 ```bash
+# Build the single binary:
+go build -o bin/netshooter ./cmd/netshooter
+
 # Start the multi-day monitoring daemon & Web Dashboard (http://localhost:8765)
-.venv/bin/netshooter serve
+./bin/netshooter serve
 
 # Or install as a persistent macOS LaunchAgent across logins/reboots:
 ./scripts/install_launchd.sh
@@ -80,13 +85,13 @@ Walk room to room with your phone to inspect live node attachment (BSSID), `2.4 
 ./scripts/install_auto_wifi.sh
 
 # Run a one-shot CLI audit:
-.venv/bin/netshooter audit
+./bin/netshooter audit
 
 # Bookmark a Google Meet connectivity issue from terminal (or use the red button in the Web UI):
 ./scripts/mark_issue.sh "Google Meet froze for 5 seconds"
 
 # Generate a Markdown multi-day summary report:
-.venv/bin/netshooter report --hours 24
+./bin/netshooter report --hours 24
 ```
 
 ## Installing the Android Wi-Fi RF Scanner App
