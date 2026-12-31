@@ -13,5 +13,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 set -euo pipefail
+PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 NOTE="${*:-Google Meet connectivity warning}"
-/Users/alexismp/dev/netshooter/.venv/bin/netshooter mark-issue --category meet_glitch "$NOTE"
+"$PROJECT_DIR/bin/netshooter" mark-issue --category meet_glitch "$NOTE"

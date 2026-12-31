@@ -16,9 +16,15 @@
 set -euo pipefail
 
 PLIST="$HOME/Library/LaunchAgents/com.netshooter.monitor.plist"
-PROJECT_DIR="/Users/alexismp/dev/netshooter"
+PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+BIN_PATH="$PROJECT_DIR/bin/netshooter"
 
 mkdir -p "$HOME/Library/LaunchAgents" "$PROJECT_DIR/data"
+
+if [[ ! -x "$BIN_PATH" ]]; then
+  echo "Building NetShooter Go binary..."
+  (cd "$PROJECT_DIR" && go build -o "$BIN_PATH" ./cmd/netshooter)
+fi
 
 cat > "$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -29,7 +35,7 @@ cat > "$PLIST" <<EOF
     <string>com.netshooter.monitor</string>
     <key>ProgramArguments</key>
     <array>
-        <string>$PROJECT_DIR/.venv/bin/netshooter</string>
+        <string>$BIN_PATH</string>
         <string>serve</string>
     </array>
     <key>WorkingDirectory</key>
